@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Near-black warm background */
+    --background: 0.07 0.01 20;
+    --foreground: 0.96 0.004 60;
+    --card: 0.1 0.01 20;
+    --card-foreground: 0.96 0.004 60;
+    --popover: 0.1 0.01 20;
+    --popover-foreground: 0.96 0.004 60;
+    /* KTM orange */
+    --primary: 0.68 0.22 42;
+    --primary-foreground: 0.06 0.005 20;
+    --secondary: 0.14 0.01 20;
+    --secondary-foreground: 0.85 0.005 60;
+    --muted: 0.13 0.008 20;
+    --muted-foreground: 0.52 0.01 40;
+    --accent: 0.68 0.22 42;
+    --accent-foreground: 0.06 0.005 20;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0.002 0;
+    --border: 0.18 0.01 20;
+    --input: 0.18 0.01 20;
+    --ring: 0.68 0.22 42;
+    --radius: 0rem;
+    --chart-1: 0.68 0.22 42;
+    --chart-2: 0.55 0.15 250;
+    --chart-3: 0.7 0.15 145;
+    --chart-4: 0.7 0.18 60;
+    --chart-5: 0.6 0.2 310;
+    --sidebar: 0.09 0.01 20;
+    --sidebar-foreground: 0.96 0.004 60;
+    --sidebar-primary: 0.68 0.22 42;
+    --sidebar-primary-foreground: 0.06 0.005 20;
+    --sidebar-accent: 0.13 0.008 20;
+    --sidebar-accent-foreground: 0.85 0.005 60;
+    --sidebar-border: 0.18 0.01 20;
+    --sidebar-ring: 0.68 0.22 42;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Oswald", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Grain overlay on body */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Custom scrollbar in orange */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.07 0.01 20);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.68 0.22 42);
+}
+
+/* Speed lines animation */
+@keyframes speedLine {
+  from {
+    transform: translateX(-100%) scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(120vw) scaleX(1);
+    opacity: 0;
+  }
+}
+
+.speed-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.68 0.22 42 / 0.6),
+    transparent
+  );
+  animation: speedLine linear infinite;
+  transform-origin: left center;
+}
+
+/* Orange glow text */
+.text-glow-orange {
+  text-shadow: 0 0 40px oklch(0.68 0.22 42 / 0.5), 0 0 80px
+    oklch(0.68 0.22 42 / 0.2);
+}
+
+/* Orange border glow */
+.border-glow-orange {
+  box-shadow: 0 0 0 1px oklch(0.68 0.22 42), 0 0 20px oklch(0.68 0.22 42 / 0.4);
+}
+
+/* Gallery hover clip */
+.gallery-card {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Diagonal section divider */
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+.clip-diagonal-top {
+  clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+}
